@@ -1,0 +1,20 @@
+Verification started: 2026-11-28T22:57:32+0900
+
+=== External GET /health ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0    164      0 --:--:-- --:--:-- --:--:--   166
+HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Sat, 28 Nov 2026 13:57:32 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+
+OK
+
+=== SSH and server checks ===
+Host key verification failed.
+
+Saved: /Users/encks/Documents/ChatGPT/CODYSSEY/cloud-mission/docs/evidence/verification-20261128-225732.txt
+Some checks failed. Keep this log for troubleshooting.

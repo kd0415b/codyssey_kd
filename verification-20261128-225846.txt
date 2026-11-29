@@ -1,0 +1,87 @@
+Verification started: 2026-11-28T22:58:46+0900
+
+=== External GET /health ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0    195      0 --:--:-- --:--:-- --:--:--   200
+HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Sat, 28 Nov 2026 13:58:46 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+
+OK
+
+=== SSH and server checks ===
+Warning: Permanently added '3.39.223.108' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ hostname
+ip-10-0-1-10.ap-northeast-2.compute.internal
++ cloud-init status --wait
+
+status: done
++ systemctl is-active nginx
+active
++ curl --fail -i http://localhost/
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    970 100    970  HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Sat, 28 Nov 2026 13:58:47 GMT
+Content-Type: text/html
+Content-Length: 970
+Last-Modified: Sat, 28 Nov 2026 13:51:28 GMT
+Connection: keep-alive
+ETag: "6b0adc60-3ca"
+Accept-Ranges: bytes
+
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hello Cloud | CODYSSEY</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101827;color:#eef2ff;font-family:system-ui,sans-serif}main{max-width:680px;padding:48px}small{color:#86efac;letter-spacing:3px}h1{font-size:clamp(48px,10vw,86px);margin:20px 0}p{line-height:1.8;color:#cbd5e1}a{display:inline-block;margin-top:24px;padding:14px 22px;background:#86efac;color:#102018;text-decoration:none;border-radius:10px}footer{margin-top:60px;color:#94a3b8}</style><main><small>CODYSSEY / CLOUD MISSION</small><h1>Hello, Cloud.</h1><p>내가 만든 웹사이트를 인터넷에 올려 누구나 쓰게 하기.<br>AWS 서울 리전의 EC2에서 Nginx로 제공하는 실습 웹사이트입니다.</p><a href="/health">서버 상태 확인 →</a><footer>VPC · Public Subnet · EC2 · Nginx</footer></main></html>
+ 0      0  1.39M      0                              0100    970 100    970   0      0  1.22M      0                              0100    970 100    970   0      0  1.11M      0                              0
++ curl --fail -i http://localhost/health
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Sat, 28 Nov 2026 13:58:47 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+
+OK
+100      3 100      3   0      0   6185      0                              0100      3 100      3   0      0   5347      0                              0100      3 100      3   0      0   4716      0                              0
++ curl --fail -I --max-time 20 https://example.com
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0HTTP/2 200 
+date: Sat, 28 Nov 2026 13:58:47 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Thu, 26 Nov 2026 17:29:13 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 214
+cf-cache-status: HIT
+cf-ray: a619e3b1799aa0dd-ICN
+alt-svc: h3=":443"; ma=86400
+
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
++ sudo tail -n 20 /var/log/nginx/access.log
+127.0.0.1 - - [28/Nov/2026:13:51:29 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.21.0"
+66.249.65.173 - - [28/Nov/2026:13:51:52 +0000] "GET /robots.txt HTTP/1.1" 404 153 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+66.249.65.173 - - [28/Nov/2026:13:51:52 +0000] "GET / HTTP/1.1" 200 970 "-" "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+66.249.65.160 - - [28/Nov/2026:13:51:54 +0000] "GET / HTTP/1.1" 200 970 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+66.249.65.173 - - [28/Nov/2026:13:51:54 +0000] "GET /favicon.ico HTTP/1.1" 404 153 "-" "Googlebot-Image/1.0"
+121.135.181.35 - - [28/Nov/2026:13:56:29 +0000] "GET / HTTP/1.1" 200 970 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+121.135.181.35 - - [28/Nov/2026:13:56:29 +0000] "GET /favicon.ico HTTP/1.1" 404 555 "http://ec2-3-39-223-108.ap-northeast-2.compute.amazonaws.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+121.135.181.35 - - [28/Nov/2026:13:56:31 +0000] "GET / HTTP/1.1" 200 970 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+121.135.181.35 - - [28/Nov/2026:13:56:31 +0000] "GET /favicon.ico HTTP/1.1" 404 555 "http://3.39.223.108/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+121.135.181.35 - - [28/Nov/2026:13:57:32 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.7.1"
+121.135.181.35 - - [28/Nov/2026:13:58:46 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.7.1"
+127.0.0.1 - - [28/Nov/2026:13:58:47 +0000] "GET / HTTP/1.1" 200 970 "-" "curl/8.21.0"
+127.0.0.1 - - [28/Nov/2026:13:58:47 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.21.0"
+
+Saved: /Users/encks/Documents/ChatGPT/CODYSSEY/cloud-mission/docs/evidence/verification-20261128-225846.txt
+Commands completed; confirm HTTP 200 and OK in the output.
