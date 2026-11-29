@@ -1,0 +1,19 @@
+# Local credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+.aws/
+id_rsa*
+id_ed25519*
+
+# Local generated state
+.terraform/
+*.tfstate
+*.tfstate.*
+.DS_Store
+
+.private/
