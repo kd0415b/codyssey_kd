@@ -6,7 +6,7 @@
 
 - 네트워크: architecture.png와 01-vpc-subnet.jpg, 02-public-route.jpg를 보여준다.
 - EC2/SSH/Nginx: verification-20261128-225846.txt의 hostname, active, HTTP 200을 보여준다.
-- 보안: 04-ec2-security.jpg의 HTTP80 전체 공개, SSH22 개인 IP /32를 설명한다.
+- 보안: 구축 설정은 HTTP80 전체 공개, SSH22 개인 IP /32이다. 04-ec2-security.jpg에는 규칙 전체가 잘려 있어 SG 인바운드 전체 화면과 IAM 정책 캡처를 보충해야 한다.
 - 외부 검증: B 방식. http://3.39.223.108/health의 200/OK 로그와 05-external-health.jpg를 보여준다.
 - 정리: cleanup-checklist.md의 실제 삭제 근거가 채워져야 완료다. 현재 미완료.
 
